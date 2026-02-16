@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融市场环球指数</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌏 金融市场环球指数</h1>
+            <p class="update-time">最后更新: <span id="lastUpdate">--</span></p>
+        </header>
+
+        <div class="controls">
+            <button id="refreshBtn" onclick="fetchMarketData()">
+                <span class="btn-icon">🔄</span> 刷新数据
+            </button>
+            <div class="toggle-container">
+                <label class="toggle">
+                    <input type="checkbox" id="autoRefresh" checked>
+                    <span class="slider"></span>
+                </label>
+                <span>自动刷新 (30秒)</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- 美国市场 -->
+        <h2 class="market-section-title">🇺🇸 美国市场 - 指数</h2>
+        <div class="market-grid">
+            <!-- 纳斯达克指数 -->
+            <div class="market-card" data-symbol="NASDAQ">
+                <div class="card-header">
+                    <span class="symbol">NASDAQ</span>
+                    <span class="name">纳斯达克指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="nasdaq-price">--</span>
+                    <span class="change" id="nasdaq-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="nasdaq-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="nasdaq-high">--</span></span>
+                    <span class="range">日低: <span id="nasdaq-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="nasdaq-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/.NDX.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 标普500指数 -->
+            <div class="market-card" data-symbol="S&P500">
+                <div class="card-header">
+                    <span class="symbol">S&P 500</span>
+                    <span class="name">标普500指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="sp500-price">--</span>
+                    <span class="change" id="sp500-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="sp500-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="sp500-high">--</span></span>
+                    <span class="range">日低: <span id="sp500-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="sp500-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/.SPX.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 道琼斯指数 -->
+            <div class="market-card" data-symbol="DJIA">
+                <div class="card-header">
+                    <span class="symbol">DJIA</span>
+                    <span class="name">道琼斯指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="djia-price">--</span>
+                    <span class="change" id="djia-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="djia-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="djia-high">--</span></span>
+                    <span class="range">日低: <span id="djia-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="djia-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/.DJI.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 美国科技7巨头 -->
+        <h2 class="market-section-title">💻 美国科技7巨头</h2>
+        <div class="market-grid">
+            <!-- 苹果 Apple -->
+            <div class="market-card" data-symbol="AAPL">
+                <div class="card-header">
+                    <span class="symbol">AAPL</span>
+                    <span class="name">🍎 苹果公司</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="aapl-price">--</span>
+                    <span class="change" id="aapl-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="aapl-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="aapl-high">--</span></span>
+                    <span class="range">日低: <span id="aapl-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="aapl-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/aapl.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 微软 Microsoft -->
+            <div class="market-card" data-symbol="MSFT">
+                <div class="card-header">
+                    <span class="symbol">MSFT</span>
+                    <span class="name">💻 微软</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="msft-price">--</span>
+                    <span class="change" id="msft-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="msft-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="msft-high">--</span></span>
+                    <span class="range">日低: <span id="msft-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="msft-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/msft.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 谷歌 Alphabet -->
+            <div class="market-card" data-symbol="GOOGL">
+                <div class="card-header">
+                    <span class="symbol">GOOGL</span>
+                    <span class="name">🔍 谷歌</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="googl-price">--</span>
+                    <span class="change" id="googl-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="googl-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="googl-high">--</span></span>
+                    <span class="range">日低: <span id="googl-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="googl-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/googl.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 亚马逊 Amazon -->
+            <div class="market-card" data-symbol="AMZN">
+                <div class="card-header">
+                    <span class="symbol">AMZN</span>
+                    <span class="name">📦 亚马逊</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="amzn-price">--</span>
+                    <span class="change" id="amzn-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="amzn-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="amzn-high">--</span></span>
+                    <span class="range">日低: <span id="amzn-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="amzn-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/amzn.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 特斯拉 Tesla -->
+            <div class="market-card" data-symbol="TSLA">
+                <div class="card-header">
+                    <span class="symbol">TSLA</span>
+                    <span class="name">🚗 特斯拉</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="tsla-price">--</span>
+                    <span class="change" id="tsla-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="tsla-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="tsla-high">--</span></span>
+                    <span class="range">日低: <span id="tsla-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="tsla-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/tsla.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- Meta Facebook -->
+            <div class="market-card" data-symbol="META">
+                <div class="card-header">
+                    <span class="symbol">META</span>
+                    <span class="name">📘 Meta</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="meta-price">--</span>
+                    <span class="change" id="meta-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="meta-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="meta-high">--</span></span>
+                    <span class="range">日低: <span id="meta-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="meta-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/meta.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 奈飞 Netflix -->
+            <div class="market-card" data-symbol="NFLX">
+                <div class="card-header">
+                    <span class="symbol">NFLX</span>
+                    <span class="name">🎬 奈飞</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="nflx-price">--</span>
+                    <span class="change" id="nflx-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="nflx-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="nflx-high">--</span></span>
+                    <span class="range">日低: <span id="nflx-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="nflx-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/nflx.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 亚洲市场 -->
+        <h2 class="market-section-title">🌏 亚洲市场</h2>
+        <div class="market-grid">
+            <!-- 日经指数 -->
+            <div class="market-card japan" data-symbol="N225">
+                <div class="card-header">
+                    <span class="symbol">N225</span>
+                    <span class="name">日经225指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="nikkei-price">--</span>
+                    <span class="change" id="nikkei-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="nikkei-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="nikkei-high">--</span></span>
+                    <span class="range">日低: <span id="nikkei-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="nikkei-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/global/quotes/n225.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 恒生指数 -->
+            <div class="market-card hongkong" data-symbol="HSI">
+                <div class="card-header">
+                    <span class="symbol">HSI</span>
+                    <span class="name">恒生指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="hsi-price">--</span>
+                    <span class="change" id="hsi-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="hsi-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="hsi-high">--</span></span>
+                    <span class="range">日低: <span id="hsi-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="hsi-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/hkstock/quotes/HSI.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 韩国指数 -->
+            <div class="market-card korea" data-symbol="KS11">
+                <div class="card-header">
+                    <span class="symbol">KS11</span>
+                    <span class="name">韩国综合指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="kospi-price">--</span>
+                    <span class="change" id="kospi-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="kospi-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="kospi-high">--</span></span>
+                    <span class="range">日低: <span id="kospi-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="kospi-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/global/quotes/ks11.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 上证指数 -->
+            <div class="market-card china" data-symbol="SSE">
+                <div class="card-header">
+                    <span class="symbol">SSE</span>
+                    <span class="name">上证指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="sse-price">--</span>
+                    <span class="change" id="sse-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="sse-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="sse-high">--</span></span>
+                    <span class="range">日低: <span id="sse-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="sse-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/realstock/company/sh000001/nc.shtml" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 能源与贵金属市场 -->
+        <h2 class="market-section-title">💰 能源与贵金属市场</h2>
+        <div class="market-grid">
+            <!-- 黄金 -->
+            <div class="market-card gold" data-symbol="GOLD">
+                <div class="card-header">
+                    <span class="symbol">XAU/USD</span>
+                    <span class="name">黄金</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="gold-price">--</span>
+                    <span class="change" id="gold-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="gold-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="gold-high">--</span></span>
+                    <span class="range">日低: <span id="gold-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="gold-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/future/quotes/GC0.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 白银 -->
+            <div class="market-card silver" data-symbol="SILVER">
+                <div class="card-header">
+                    <span class="symbol">XAG/USD</span>
+                    <span class="name">白银</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="silver-price">--</span>
+                    <span class="change" id="silver-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="silver-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="silver-high">--</span></span>
+                    <span class="range">日低: <span id="silver-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="silver-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/future/quotes/SI0.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 国际原油 -->
+            <div class="market-card oil" data-symbol="WTI">
+                <div class="card-header">
+                    <span class="symbol">WTI</span>
+                    <span class="name">🛢 国际原油</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="oil-price">--</span>
+                    <span class="change" id="oil-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="oil-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="oil-high">--</span></span>
+                    <span class="range">日低: <span id="oil-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="oil-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/future/quotes/cl.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 美元指数 -->
+            <div class="market-card dxy" data-symbol="DXY">
+                <div class="card-header">
+                    <span class="symbol">DXY</span>
+                    <span class="name">💵 美元指数</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="dxy-price">--</span>
+                    <span class="change" id="dxy-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="dxy-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="dxy-high">--</span></span>
+                    <span class="range">日低: <span id="dxy-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="dxy-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/future/quotes/DX.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 比特币 Bitcoin -->
+            <div class="market-card bitcoin" data-symbol="BTC">
+                <div class="card-header">
+                    <span class="symbol">BTC/USD</span>
+                    <span class="name">₿ 比特币</span>
+                </div>
+                <div class="price-container">
+                    <span class="price" id="btc-price">--</span>
+                    <span class="change" id="btc-change">--</span>
+                </div>
+                <div class="trend-chart">
+                    <canvas id="btc-chart"></canvas>
+                </div>
+                <div class="card-footer">
+                    <span class="range">日高: <span id="btc-high">--</span></span>
+                    <span class="range">日低: <span id="btc-low">--</span></span>
+                </div>
+                <div class="card-meta">
+                    <span class="data-date" id="btc-date">--</span></span>
+                    <a href="https://stock.finance.sina.com.cn/usstock/quotes/btc.html" target="_blank" class="data-source">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>📊 市场状态</h3>
+            <div id="marketStatus">
+                <p>正在加载数据...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>数据仅供参考，不构成投资建议</p>
+            <p class="demo-note" id="dataSourceNote">📊 数据来源: 新浪财经实时数据</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
